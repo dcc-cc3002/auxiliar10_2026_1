@@ -1,10 +1,12 @@
 package Adapter
-import model.{Card, LegacyCardApi}
+import model.Card
+
+import scala.collection.mutable.ArrayBuffer
 class LegacyCardApiAdapter(private val api: LegacyCardApi) extends CardSource{
 
-  def loadCards(): List[Card] =
-    api.getCards().map(parseCard)
-
+  def loadCards(): ArrayBuffer[Card] =
+    ArrayBuffer.from(api.getCards().map(parseCard))
+    
   private def parseCard(raw: String): Card =
     val parts = raw.split(";")
     val name = parts(0)

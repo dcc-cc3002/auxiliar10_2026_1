@@ -1,6 +1,6 @@
 package model
 
-import Adapter.{CardSource, LegacyCardApiAdapter}
+import Adapter.{CardSource, LegacyCardApi, LegacyCardApiAdapter}
 import Observer.{AchievementObserver, ConsoleObserver, GameEvents}
 import Proxy.BattleRulesProxy
 

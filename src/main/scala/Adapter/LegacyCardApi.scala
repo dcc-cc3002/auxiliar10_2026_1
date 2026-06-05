@@ -1,4 +1,4 @@
-package model
+package Adapter
 
 class LegacyCardApi {
   def getCards(): List[String] =

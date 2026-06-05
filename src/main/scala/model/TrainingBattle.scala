@@ -1,7 +1,9 @@
 package model
-import Observer.{Subject, BattleEvent}
+import Observer.{BattleEvent, Subject}
+
+import scala.collection.mutable.ArrayBuffer
 class TrainingBattle(
-                      private var hand: List[Card],
+                      private var hand: ArrayBuffer[Card],
                       private val dummy: TrainingDummy,
                       private val events: Subject
                     ) extends BattleActions{
@@ -9,7 +11,7 @@ class TrainingBattle(
   override def playCard(cardIndex: Int): Unit =
     val card = hand(cardIndex)
 
-    hand = hand.patch(cardIndex, Nil, 1)
+    hand -= card
     dummy.receiveDamage(card.damage)
 
     events.notifyObservers(
