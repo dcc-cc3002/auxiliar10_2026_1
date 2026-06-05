@@ -1,3 +1,5 @@
+package model
+
 class Card(private val cardName: String, private val cardDamage: Int) {
   def name: String =
     cardName

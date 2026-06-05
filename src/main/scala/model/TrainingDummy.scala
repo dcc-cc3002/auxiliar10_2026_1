@@ -1,3 +1,5 @@
+package model
+
 class TrainingDummy(
                      private val dummyName: String,
                      private var currentHp: Int
